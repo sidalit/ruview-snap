@@ -18,6 +18,14 @@ description: |
 
   Use ruview.toolkit for diagnostics, firmware flashing and MCP,
   ruview.cli for calibration, and ruview.provision to configure sensor WiFi.
+  For USB sensor provisioning, connect:
+
+     sudo snap connect ruview:raw-usb
+
+  For a serial device exposed by another snap, find its slot with
+  snap interface serial-port and connect:
+
+     sudo snap connect ruview:serial-port PROVIDER:SLOT
 
   Server data is stored in /var/snap/ruview/common/data. Sensing output is
   experimental and is not suitable for medical or safety-critical decisions.
