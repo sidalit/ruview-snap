@@ -5,30 +5,52 @@ title: RuView
 icon: snap/gui/ruview.png
 summary: Wi-Fi sensing server, dashboard and sensor toolkit
 description: |
-  RuView receives Wi-Fi channel state information from compatible ESP32
-  sensors and provides a browser dashboard, recordings and optional MQTT
-  integration. The operator toolkit, calibration CLI and ESP32 provisioning
-  tools are included. Real sensing requires compatible sensor hardware.
+  RuView receives Wi-Fi channel state information from ESP32 sensors and
+  provides a browser dashboard, recordings and optional MQTT integration. An
+  operator toolkit, a calibration command and an ESP32 provisioning tool are
+  included.
 
-  Open http://localhost:8080/ui/index.html after installation. The service
-  initially listens on loopback only and waits for sensor data. To explore
-  synthetic data without hardware:
+  **Requirements**
+
+  Real sensing needs compatible ESP32 hardware running RuView's CSI firmware.
+
+  **Getting started**
+
+  The service starts after installation and waits for sensor data. Open the
+  dashboard on `http://127.0.0.1:8080/ui/index.html`. To explore it without
+  hardware:
 
      sudo snap set ruview source=simulated
 
-  Use ruview.toolkit for diagnostics, firmware flashing and MCP,
-  ruview.cli for calibration, and ruview.provision to configure sensor WiFi.
-  For USB sensor provisioning, connect:
+  To receive data from a sensor, allow its address:
+
+     sudo snap set ruview source=esp32
+     sudo snap set ruview udp-address=0.0.0.0 udp-allow=192.168.1.50
+
+  Use ruview.provision to configure the Wi-Fi of a sensor, ruview.toolkit for
+  diagnostics, firmware flashing and MCP, and ruview.cli for calibration.
+
+  **Settings**
+
+  Data is stored in /var/snap/ruview/common/data.
+
+  **Access**
+
+  To set up a sensor over USB, run:
 
      sudo snap connect ruview:raw-usb
 
-  For a serial device exposed by another snap, find its slot with
-  snap interface serial-port and connect:
+  For a serial device, find its slot with the first command, then connect it:
 
+     snap interface serial-port
      sudo snap connect ruview:serial-port PROVIDER:SLOT
 
-  Server data is stored in /var/snap/ruview/common/data. Sensing output is
-  experimental and is not suitable for medical or safety-critical decisions.
+  To use the toolkit on remote machines with the SSH keys in ~/.ssh, run:
+
+     sudo snap connect ruview:ssh-keys
+
+  Sensing output is experimental and is not suitable for medical or
+  safety-critical decisions.
 license: MIT
 grade: stable
 confinement: strict
