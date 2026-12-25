@@ -102,6 +102,12 @@ Use `ruview --source esp32` for foreground sensor input. Foreground data is stor
 
 Toolkit capture and CLI calibration also listen on UDP `5005`. Stop the service before using them on that port, then restart it afterwards. Toolkit settings and credentials are stored under the snap's user home, `~/snap/ruview/current`.
 
+To let the commands use files on external drives (the service cannot):
+
+```bash
+sudo snap connect ruview:removable-media    # optional: /media, /mnt
+```
+
 ## Limitations
 
 - ESP32 hardware and firmware are not included. The snap receives packets from separately configured sensors over the network.
